@@ -1,0 +1,154 @@
+/* Gaya bersama halaman survei peserta & dashboard admin. */
+:root {
+  --navy: #1a2e4c;
+  --teal: #1b9a84;
+  --amber: #e69f24;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-shadow {
+  box-shadow: 0 10px 25px -5px rgba(26, 46, 76, 0.08), 0 4px 10px -2px rgba(26, 46, 76, 0.04);
+}
+
+/* ---------- Tombol skor 1–5 ---------- */
+.rate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+.rate-btn:hover:not(:disabled) {
+  border-color: var(--teal);
+  background: #f0fdfa;
+}
+.rate-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.rate-btn:focus-visible {
+  outline: 3px solid rgba(27, 154, 132, 0.35);
+  outline-offset: 1px;
+}
+.rate-btn.selected[data-val='5'] { background: #059669; border-color: #059669; color: #fff; }
+.rate-btn.selected[data-val='4'] { background: #0d9488; border-color: #0d9488; color: #fff; }
+.rate-btn.selected[data-val='3'] { background: #d97706; border-color: #d97706; color: #fff; }
+.rate-btn.selected[data-val='2'] { background: #ea580c; border-color: #ea580c; color: #fff; }
+.rate-btn.selected[data-val='1'] { background: #e11d48; border-color: #e11d48; color: #fff; }
+.rate-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Lencana nilai terpilih pada baris penilaian */
+.nilai-badge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #64748b;
+}
+.nilai-badge[data-val='5'] { background: #d1fae5; color: #065f46; }
+.nilai-badge[data-val='4'] { background: #ccfbf1; color: #115e59; }
+.nilai-badge[data-val='3'] { background: #fef3c7; color: #92400e; }
+.nilai-badge[data-val='2'] { background: #ffedd5; color: #9a3412; }
+.nilai-badge[data-val='1'] { background: #ffe4e6; color: #9f1239; }
+
+/* Baris yang belum diisi saat validasi */
+.rating-row.is-invalid {
+  border-color: #fda4af !important;
+  background: #fff7f8;
+}
+.input-invalid {
+  border-color: #fb7185 !important;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18) !important;
+}
+
+/* Kartu sesi yang ditandai "tidak mengikuti" */
+.sesi-card.is-skip .rating-list {
+  opacity: 0.5;
+}
+.sesi-card.is-skip {
+  background: #f8fafc;
+}
+
+/* ---------- Lencana kategori ---------- */
+.kat {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.kat-sb { background: #d1fae5; color: #065f46; }
+.kat-b { background: #ccfbf1; color: #115e59; }
+.kat-c { background: #fef3c7; color: #92400e; }
+.kat-k { background: #ffedd5; color: #9a3412; }
+.kat-sk { background: #ffe4e6; color: #9f1239; }
+.kat-none { background: #f1f5f9; color: #94a3b8; }
+
+/* ---------- Bar horizontal (dashboard admin) ---------- */
+.bar-track {
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--teal), #2dd4bf);
+  transition: width 0.3s ease;
+}
+.bar-fill.v-sb { background: linear-gradient(90deg, #059669, #34d399); }
+.bar-fill.v-b { background: linear-gradient(90deg, #0d9488, #2dd4bf); }
+.bar-fill.v-c { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.bar-fill.v-k { background: linear-gradient(90deg, #ea580c, #fb923c); }
+.bar-fill.v-sk { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+/* Toast */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-toast {
+  animation: slideInUp 0.25s ease-out forwards;
+}
+
+/* Sembunyikan scrollbar horizontal tab (jika dipakai) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Progress bar form */
+#progressBarFill {
+  transition: width 0.25s ease;
+}
+
+/* Cetak: elemen yang tidak perlu ikut tercetak */
+@media print {
+  .no-print { display: none !important; }
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Survei Kepuasan — Pelatihan Tenaga Pendidik 2026</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1a2e4c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2e4c'/%3E%3Cpath d='M18 45l8-20 6 12 5-8 9 16z' fill='%231b9a84'/%3E%3Ccircle cx='45' cy='20' r='5' fill='%23e69f24'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1a2e4c',
+            teal: '#1b9a84',
+            amberAccent: '#e69f24',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-navy text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-72 h-72 bg-teal/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 relative z-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium tracking-wide text-amberAccent mb-2">
+            <span class="w-2 h-2 rounded-full bg-teal"></span>
+            DASHBOARD ADMIN
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            Survei Kepuasan Peserta Pelatihan Tenaga Pendidik
+          </h1>
+          <p class="text-slate-200 text-xs sm:text-sm mt-0.5">Senin–Selasa, 21–22 Desember 2026 &nbsp;|&nbsp; WITA</p>
+        </div>
+        <div id="adminBar" class="hidden sm:flex items-center gap-2">
+          <span id="adminEmail" class="text-[11px] text-slate-300 truncate max-w-[200px]"></span>
+          <button id="btnLogout" type="button" class="px-3 py-1.5 rounded-full border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition">Keluar</button>
+        </div>
+      </div>
+    </div>
+    <div class="h-1.5 w-full bg-gradient-to-r from-teal via-amberAccent to-teal"></div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+    <!-- LOGIN -->
+    <section id="loginPanel" class="hidden max-w-sm mx-auto mt-6 sm:mt-12">
+      <div class="bg-white card-shadow rounded-2xl border border-slate-200 p-6">
+        <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+        </div>
+        <h2 class="text-lg font-bold text-navy">Login Admin</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan username dan password admin untuk melihat hasil survei dan mengekspor data.</p>
+        <form id="loginForm" class="mt-4 space-y-3" autocomplete="on">
+          <div>
+            <label for="adminUser" class="block text-xs font-semibold text-navy mb-1">Username</label>
+            <input type="text" id="adminUser" name="username" value="admin" autocomplete="username" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy" />
+          </div>
+          <div>
+            <label for="adminPass" class="block text-xs font-semibold text-navy mb-1">Password</label>
+            <input type="password" id="adminPass" name="password" autocomplete="current-password" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy" />
+          </div>
+          <p id="loginError" class="hidden text-xs text-rose-600 font-medium"></p>
+          <button type="submit" id="loginBtn" class="w-full px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-bold hover:bg-navy/90 transition disabled:opacity-60">
+            Masuk
+          </button>
+        </form>
+        <p class="mt-4 text-center text-[11px] text-slate-400"><a href="index.html" class="underline underline-offset-2 hover:text-navy">← Kembali ke form survei</a></p>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="appPanel" class="hidden">
+
+      <!-- Baris kontrol -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnRefresh" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy hover:bg-slate-50 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            Muat Ulang
+          </button>
+          <button id="btnTogglePengisian" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">
+            <span id="pengisianStatus">Pengisian: dibuka</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" target="_blank" rel="noopener" class="text-xs sm:text-sm font-semibold text-teal hover:underline">Buka form peserta ↗</a>
+          <button id="btnLogoutMobile" type="button" class="sm:hidden px-3 py-1.5 rounded-full border border-slate-300 text-xs font-semibold text-slate-600">Keluar</button>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="bg-white card-shadow rounded-2xl border border-slate-200 p-3.5 sm:p-4 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-5">
+            <label for="filterLembaga" class="block text-[11px] font-semibold text-slate-500 mb-1">Filter SK/SM</label>
+            <select id="filterLembaga" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal">
+              <option value="">Semua SK/SM</option>
+            </select>
+          </div>
+          <div class="sm:col-span-4">
+            <label for="filterCari" class="block text-[11px] font-semibold text-slate-500 mb-1">Cari nama peserta</label>
+            <input type="search" id="filterCari" placeholder="Ketik nama…" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal" />
+          </div>
+          <div class="sm:col-span-3 flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="filterUlang" class="w-4 h-4 rounded border-slate-300 accent-teal" />
+              Hanya isian ulang
+            </label>
+            <button id="btnResetFilter" type="button" class="text-xs font-semibold text-slate-500 hover:text-navy underline underline-offset-2">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu ringkasan -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4">
+        <div id="statCards" class="contents"></div>
+        <div id="indeksCard" class="card-shadow"></div>
+      </div>
+
+      <!-- Ringkasan per tipe -->
+      <div id="ringkasTipe" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-5"></div>
+
+      <!-- Export -->
+      <div class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-navy">Ekspor Hasil</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Ekspor mengikuti filter aktif: <span id="exportFilterNote" class="font-semibold text-slate-700">Semua data</span></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportXlsx" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-bold hover:bg-navy/90 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 4h16v16H4z" /></svg>
+              Excel (XLSX) lengkap
+            </button>
+            <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-navy text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">CSV Data Mentah</button>
+            <button id="btnExportJson" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-navy text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">JSON Backup</button>
+            <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-navy text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">Cetak / PDF</button>
+            <button id="btnCopySummary" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-navy text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">Salin Ringkasan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skor per sesi -->
+      <section class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h2 class="text-sm sm:text-base font-bold text-navy">Skor per Sesi / Narasumber</h2>
+        </div>
+        <p class="text-[11px] sm:text-xs text-slate-500 mb-3">Rata-rata aspek A1–A5 (skala 1–5). Kategori: ≥4,21 Sangat Baik · 3,41–4,20 Baik · 2,61–3,40 Cukup · 1,81–2,60 Kurang · ≤1,80 Sangat Kurang.</p>
+        <div id="sesiBars" class="space-y-3"></div>
+        <div class="mt-4 overflow-x-auto -mx-4 sm:mx-0">
+          <table class="w-full min-w-[620px] text-xs sm:text-sm">
+            <thead>
+              <tr class="text-left text-[11px] uppercase tracking-wide text-slate-500 border-b border-slate-200">
+                <th class="py-2 pl-4 sm:pl-0 pr-2">Sesi / Narasumber</th>
+                <th class="py-2 px-2 text-center">n</th>
+                <th class="py-2 px-2 text-center" title="Penguasaan Materi">A1</th>
+                <th class="py-2 px-2 text-center" title="Kejelasan Penyampaian">A2</th>
+                <th class="py-2 px-2 text-center" title="Interaksi & Motivasi">A3</th>
+                <th class="py-2 px-2 text-center" title="Kesesuaian Materi">A4</th>
+                <th class="py-2 px-2 text-center" title="Disiplin & Media">A5</th>
+                <th class="py-2 px-2 text-center">Rerata</th>
+                <th class="py-2 pl-2 pr-4 sm:pr-0">Kategori</th>
+              </tr>
+            </thead>
+            <tbody id="sesiTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Penyelenggara -->
+      <section class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5">
+        <h2 class="text-sm sm:text-base font-bold text-navy">Skor Penyelenggara (B1–B10)</h2>
+        <p class="text-[11px] sm:text-xs text-slate-500 mb-3">Rata-rata tiap aspek penyelenggaraan (skala 1–5).</p>
+        <div id="penyelenggaraList" class="space-y-3"></div>
+      </section>
+
+      <!-- Umum & pilihan -->
+      <section class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5">
+        <h2 class="text-sm sm:text-base font-bold text-navy">Penilaian Umum &amp; Pilihan Materi</h2>
+        <p class="text-[11px] sm:text-xs text-slate-500 mb-3">C1–C2 (skala 1–5) serta materi yang paling bermanfaat dan perlu diperbaiki.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Kemanfaatan &amp; Penerapan</h3>
+            <div id="umumList" class="space-y-3"></div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Materi Paling Bermanfaat</h3>
+              <div id="pilihanTerbaik" class="space-y-2"></div>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Materi Perlu Diperbaiki</h3>
+              <div id="pilihanPerbaikan" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saran -->
+      <section class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-navy">Kritik &amp; Saran</h2>
+          <span id="saranCount" class="text-[11px] text-slate-400"></span>
+        </div>
+        <div id="saranList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- Tabel respons -->
+      <section class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-5 mb-8">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-navy">Data Respons</h2>
+          <span id="responsCount" class="text-[11px] text-slate-400"></span>
+        </div>
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+          <table class="w-full min-w-[640px] text-xs sm:text-sm">
+            <thead>
+              <tr class="text-left text-[11px] uppercase tracking-wide text-slate-500 border-b border-slate-200">
+                <th class="py-2 pl-4 sm:pl-0 pr-2">Waktu</th>
+                <th class="py-2 px-2">Nama</th>
+                <th class="py-2 px-2">SK/SM</th>
+                <th class="py-2 px-2 text-center">Ke-</th>
+                <th class="py-2 px-2 text-center">Rata²</th>
+                <th class="py-2 pl-2 pr-4 sm:pr-0 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="responsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-[11px] sm:text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-1">
+      <span>&copy; 2026 Pelatihan Tenaga Pendidik &bull; 21–22 Desember 2026 (WITA)</span>
+      <a href="index.html" class="hover:text-navy underline underline-offset-2">Form Survei Peserta</a>
+    </div>
+  </footer>
+
+  <!-- Modal Detail -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 card-shadow">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-navy">Detail Respons</h3>
+          <p id="detailSub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="detailClose" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="detailBody" class="mt-4 space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 card-shadow">
+      <h3 class="text-lg font-bold text-navy">Hapus Respons?</h3>
+      <p id="deleteText" class="text-sm text-slate-600 mt-2">Respons ini akan dihapus permanen dari server dan tidak bisa dikembalikan.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button type="button" id="btnDeleteCancel" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button type="button" id="btnDeleteConfirm" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 disabled:opacity-60">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <iframe id="printFrame" title="cetak" style="position:absolute;width:0;height:0;border:0;left:-9999px;"></iframe>
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

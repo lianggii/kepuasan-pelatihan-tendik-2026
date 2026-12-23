@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survei Kepuasan Peserta — Pelatihan Tenaga Pendidik 2026</title>
+  <meta name="description" content="Instrumen kepuasan peserta terhadap narasumber dan penyelenggara Pelatihan Tenaga Pendidik, 21–22 Desember 2026." />
+  <meta name="theme-color" content="#1a2e4c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2e4c'/%3E%3Cpath d='M18 45l8-20 6 12 5-8 9 16z' fill='%231b9a84'/%3E%3Ccircle cx='45' cy='20' r='5' fill='%23e69f24'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN (sama dengan aplikasi presensi) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1a2e4c',
+            teal: '#1b9a84',
+            amberAccent: '#e69f24',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-navy text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-72 h-72 bg-teal/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-56 h-56 bg-amberAccent/15 rounded-full blur-3xl -ml-16 -mb-16 pointer-events-none"></div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-medium tracking-wide text-amberAccent mb-3">
+        <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span>
+        SURVEI KEPUASAN PESERTA
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+        Kepuasan Peserta Pelatihan Tenaga Pendidik
+      </h1>
+      <p class="text-slate-200 text-sm sm:text-base mt-1.5">
+        Senin–Selasa, 21–22 Desember 2026 &nbsp;|&nbsp;
+        <span class="text-amberAccent font-semibold">WITA (UTC+8)</span>
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2 text-[11px] sm:text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-slate-100">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          Perkiraan ± 5 menit
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-slate-100">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          6 sesi · 42 butir skor 1–5
+        </span>
+      </div>
+    </div>
+    <div class="h-1.5 w-full bg-gradient-to-r from-teal via-amberAccent to-teal"></div>
+  </header>
+
+  <main class="max-w-3xl mx-auto w-full px-4 sm:px-6 py-5 sm:py-8 flex-1">
+
+    <!-- Banner: pengisian ditutup admin -->
+    <div id="closedBanner" class="hidden mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <p class="font-bold">Pengisian survei sedang ditutup.</p>
+      <p class="mt-0.5 text-xs sm:text-sm">Terima kasih atas partisipasinya. Silakan hubungi penyelenggara bila perlu bantuan.</p>
+    </div>
+
+    <!-- Banner: perangkat ini sudah pernah mengirim isian -->
+    <div id="repeatNotice" class="hidden mb-4 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900 flex items-start gap-2.5">
+      <svg class="w-5 h-5 shrink-0 mt-0.5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <div id="repeatNoticeText"></div>
+    </div>
+
+    <!-- Progress pengisian (sticky) -->
+    <div id="progressWrap" class="sticky top-0 z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-2.5 mb-4 bg-slate-50/95 backdrop-blur border-b border-slate-200 sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
+      <div class="bg-white sm:card-shadow rounded-xl sm:rounded-2xl border border-slate-200 px-3.5 py-2.5">
+        <div class="flex items-center justify-between gap-3 text-[11px] sm:text-xs font-semibold text-navy">
+          <span id="progressText">Progres pengisian: 0%</span>
+          <span id="draftStatus" class="font-medium text-slate-400"></span>
+        </div>
+        <div class="mt-1.5 h-2 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-teal to-emerald-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM SURVEI -->
+    <form id="surveyForm" novalidate autocomplete="off">
+
+      <!-- Identitas -->
+      <section id="sec-identitas" class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-6 mb-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-lg bg-navy text-white text-xs font-bold inline-flex items-center justify-center">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-navy">Identitas Peserta</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">Nama dan SK/SM wajib diisi agar data seragam. Jawaban Anda digunakan untuk evaluasi pelatihan.</p>
+
+        <div class="mt-4 space-y-4">
+          <div>
+            <label for="nama" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">Nama Lengkap <span class="text-rose-500">*</span></label>
+            <input type="text" id="nama" name="nama" maxlength="120" autocomplete="name" enterkeyhint="next"
+              placeholder="Contoh: Siti Rahmawati"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal focus:border-teal transition" />
+            <p id="err-nama" class="hidden text-xs text-rose-600 font-medium mt-1">Nama wajib diisi (minimal 2 karakter).</p>
+          </div>
+
+          <div>
+            <label for="lembaga" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">SK / SM <span class="text-rose-500">*</span></label>
+            <select id="lembaga" name="lembaga" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal focus:border-teal transition">
+              <option value="">— Pilih SK / SM —</option>
+            </select>
+            <p id="err-lembaga" class="hidden text-xs text-rose-600 font-medium mt-1">SK/SM wajib dipilih dari daftar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian A: Narasumber -->
+      <section id="sec-narasumber" class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-6 mb-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-lg bg-teal text-white text-xs font-bold inline-flex items-center justify-center">A</span>
+          <h2 class="text-base sm:text-lg font-bold text-navy">Penilaian Narasumber</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">Beri penilaian <strong>1–5</strong> untuk setiap sesi yang Anda ikuti. Bila tidak mengikuti sesi, centang <em>“Saya tidak mengikuti sesi ini”</em> pada kartu sesi tersebut.</p>
+
+        <!-- Legenda skala -->
+        <details class="mt-3 rounded-xl border border-slate-200 bg-slate-50/70" open>
+          <summary class="cursor-pointer select-none px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-navy flex items-center justify-between gap-2">
+            <span>Arti skala 1–5</span>
+            <span class="text-[11px] font-medium text-slate-500">ketuk untuk lihat</span>
+          </summary>
+          <div class="px-3.5 pb-3 -mt-1 space-y-1.5">
+            <ul id="skalaLegend" class="grid gap-1.5 text-xs sm:text-sm"></ul>
+            <p class="text-[11px] text-slate-500 pt-1">Aspek: <strong>A1</strong> Penguasaan Materi · <strong>A2</strong> Kejelasan Penyampaian · <strong>A3</strong> Interaksi &amp; Motivasi · <strong>A4</strong> Kesesuaian Materi · <strong>A5</strong> Disiplin &amp; Media.</p>
+          </div>
+        </details>
+
+        <div id="sesiContainer" class="mt-4 space-y-4"></div>
+      </section>
+
+      <!-- Bagian B: Penyelenggara -->
+      <section id="sec-penyelenggara" class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-6 mb-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-lg bg-navy text-white text-xs font-bold inline-flex items-center justify-center">B</span>
+          <h2 class="text-base sm:text-lg font-bold text-navy">Penilaian Penyelenggara</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">Beri penilaian <strong>1–5</strong> untuk penyelenggaraan pelatihan.</p>
+        <div id="penyelenggaraContainer" class="mt-4 space-y-2.5"></div>
+      </section>
+
+      <!-- Bagian C: Umum -->
+      <section id="sec-umum" class="bg-white card-shadow rounded-2xl border border-slate-200 p-4 sm:p-6 mb-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-lg bg-amberAccent text-white text-xs font-bold inline-flex items-center justify-center">C</span>
+          <h2 class="text-base sm:text-lg font-bold text-navy">Penilaian Umum &amp; Masukan</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">Penilaian keseluruhan dan masukan untuk perbaikan pelatihan berikutnya.</p>
+
+        <div id="umumContainer" class="mt-4 space-y-2.5"></div>
+
+        <div class="mt-5 space-y-4">
+          <div>
+            <label for="materiTerbaik" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">Materi yang paling bermanfaat <span class="text-rose-500">*</span></label>
+            <select id="materiTerbaik" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal focus:border-teal transition">
+              <option value="">— Pilih materi —</option>
+            </select>
+            <p id="err-materiTerbaik" class="hidden text-xs text-rose-600 font-medium mt-1">Pilih satu materi yang paling bermanfaat.</p>
+          </div>
+
+          <div>
+            <label for="materiPerbaikan" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">Materi yang perlu diperkuat <span class="font-normal text-slate-400">(opsional)</span></label>
+            <select id="materiPerbaikan"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal focus:border-teal transition">
+              <option value="">— Tidak ada / lewati —</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="catatan" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">Kritik &amp; saran perbaikan <span class="font-normal text-slate-400">(opsional)</span></label>
+            <textarea id="catatan" rows="4" maxlength="1500" placeholder="Tulis masukan singkat untuk narasumber atau penyelenggara…"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal focus:border-teal transition resize-y"></textarea>
+            <p class="text-[11px] text-slate-400 mt-1 text-right"><span id="catatanCount">0</span>/1500</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ringkasan kesalahan validasi -->
+      <div id="validationSummary" class="hidden mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <p class="font-bold flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
+          Periksa kembali isian berikut:
+        </p>
+        <ul id="validationList" class="list-disc list-inside mt-1.5 space-y-0.5 text-xs sm:text-sm"></ul>
+      </div>
+
+      <!-- Tombol kirim -->
+      <div id="submitWrap" class="mb-8">
+        <button type="submit" id="btnSubmit"
+          class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-navy text-white text-base font-bold shadow-lg shadow-navy/20 hover:bg-navy/90 active:scale-[0.99] transition disabled:opacity-60 disabled:cursor-not-allowed">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg>
+          <span id="btnSubmitText">Kirim Jawaban</span>
+        </button>
+        <p class="text-center text-[11px] sm:text-xs text-slate-500 mt-2.5">
+          Dengan mengirim, Anda menyetujui jawaban digunakan untuk evaluasi pelatihan.
+          Isian dapat dikirim ulang bila ada koreksi — perangkat yang sudah pernah mengisi akan mendapat pemberitahuan.
+        </p>
+      </div>
+    </form>
+
+    <!-- Panel sukses -->
+    <section id="successPanel" class="hidden bg-white card-shadow rounded-2xl border border-emerald-200 p-6 sm:p-8 text-center mb-8">
+      <div class="mx-auto w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+      </div>
+      <h2 class="mt-4 text-xl sm:text-2xl font-extrabold text-navy">Terima kasih!</h2>
+      <p id="successText" class="mt-1.5 text-sm text-slate-600"></p>
+      <div id="successSummary" class="mt-5 text-left rounded-2xl bg-slate-50 border border-slate-200 p-4 text-sm space-y-1.5"></div>
+      <button type="button" id="btnIsiLagi"
+        class="mt-5 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-navy/20 bg-white text-navy text-sm font-semibold hover:bg-slate-50 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+        Isi ulang (kirim jawaban baru)
+      </button>
+      <p class="text-[11px] text-slate-400 mt-2">Gunakan bila ada jawaban yang perlu diperbaiki.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-500">
+      <span>&copy; 2026 Pelatihan Tenaga Pendidik &bull; 21–22 Desember 2026 (WITA)</span>
+      <a href="admin.html" class="hover:text-navy underline underline-offset-2">Admin</a>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

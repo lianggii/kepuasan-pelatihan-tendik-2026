@@ -1,0 +1,12 @@
+# Rahasia — JANGAN commit
+.env.local
+.supabase-token
+
+# Hasil tarikan data (berisi data pribadi pengisi)
+data/*
+!data/.gitkeep
+
+# Lain-lain
+node_modules/
+*.log
+.DS_Store
